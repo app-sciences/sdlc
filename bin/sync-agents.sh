@@ -17,7 +17,7 @@ if [ "${1:-}" = "--check" ]; then check=true; shift; fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-{ echo "$begin"; cat "$source_file"; echo "$end"; } > "$tmp/block"
+{ echo "$begin"; echo; cat "$source_file"; echo; echo "$end"; } > "$tmp/block"
 
 # Prints the AGENTS.md that the project should have.
 render_agents() {

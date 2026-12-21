@@ -12,6 +12,10 @@ if "$sync" --check "$work/new" > /dev/null; then fail "check passes on an unsync
 [ "$(cat "$work/new/CLAUDE.md")" = "@AGENTS.md" ] || fail "CLAUDE.md does not import AGENTS.md"
 "$sync" --check "$work/new" || fail "check fails right after a sync"
 
+# Projects that check formatting with Prettier need blank lines next to the markers.
+grep -A1 'sdlc:begin' "$work/new/AGENTS.md" | tail -1 | grep -qx '' || fail "no blank line after the begin marker"
+grep -B1 'sdlc:end' "$work/new/AGENTS.md" | head -1 | grep -qx '' || fail "no blank line before the end marker"
+
 # Existing instructions survive, and a second sync changes nothing.
 mkdir "$work/old"
 printf '# Mine\n\nKeep me.\n' > "$work/old/AGENTS.md"
